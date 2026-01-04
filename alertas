@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>IRL Alert Monitor</title>
+  <style>
+    body {
+      background:#000;
+      margin:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+      color:#0f0;
+      font-family:monospace;
+    }
+    iframe {
+      width:1px;
+      height:1px;
+      opacity:0;
+      pointer-events:none;
+    }
+    button {
+      padding:14px 20px;
+      font-size:16px;
+      border-radius:12px;
+      border:1px solid #0f0;
+      background:#020202;
+      color:#0f0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div>
+    <p>🔊 Pulsa “Activar audio” antes de comenzar</p>
+    <button onclick="start()">Activar audio</button>
+  </div>
+
+  <!-- StreamElements -->
+  <iframe id="se"
+    src="https://streamelements.com/overlay/6851fbc11a3bae39ed972f04/xWHyTd4l6U8CUJRTHqsdJizF7PB1oeRzlLpq8eDJL-6bK-GK">
+  </iframe>
+
+  <!-- KickBot TTS -->
+  <iframe id="kb"
+    src="https://kickbot.com/external/74233039893031500000/tts">
+  </iframe>
+
+  <script>
+    function start() {
+      // Forzar carga y asegurar reproducción tras gesto del usuario
+      document.getElementById("se").contentWindow?.focus?.();
+      document.getElementById("kb").contentWindow?.focus?.();
+      alert("Audio habilitado — deja esta pestaña abierta 👍");
+    }
+  </script>
+
+</body>
+</html>
